@@ -1,89 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="referrer" content="no-referrer" />
-<title>Focus Sounds — Open mix</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>A mix on Focus Sounds</title>
+<meta name="description" content="Open this mix of sounds in the Focus Sounds app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A mix for you on Focus Sounds">
+<meta property="og:description" content="Tap to hear it in the app.">
+<meta property="og:image" content="https://whisprz.github.io/focus-sounds-share/m/a/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070a">
+<link rel="icon" href="a/simge.png">
 <style>
-  :root { color-scheme: dark; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body {
-    background: #08060f;
-    color: #c8bfff;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
-    background-image: radial-gradient(circle at 50% 30%, rgba(143,127,255,0.18) 0%, rgba(8,6,15,0) 60%);
-  }
-  .wrap { max-width: 480px; width: 100%; }
-  .sphere {
-    width: 96px; height: 96px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #b8a8ff 0%, #6e4fdb 60%, #2a1860 100%);
-    margin: 0 auto 24px;
-    box-shadow: 0 0 32px rgba(143,127,255,0.45), inset 0 -8px 24px rgba(0,0,0,0.4);
-  }
-  h1 { color: #fff; font-size: 22px; margin: 0 0 8px; letter-spacing: 0.5px; }
-  p { font-size: 14px; line-height: 1.55; margin: 0 0 16px; color: #b0a7d4; }
-  .btn {
-    display: inline-block; margin-top: 12px;
-    background: linear-gradient(135deg, #8f7fff 0%, #6c4fe0 100%);
-    color: #fff; text-decoration: none;
-    font-weight: 700; font-size: 13px; letter-spacing: 1px;
-    padding: 14px 28px; border-radius: 999px;
-    box-shadow: 0 8px 24px rgba(108,79,224,0.45);
-  }
-  .muted { font-size: 12px; color: #7a7395; margin-top: 28px; }
-  .err { color: #ff9b9b; margin-top: 24px; display: none; }
+@font-face{font-family:Manrope;font-weight:200;src:url(a/manrope-200ExtraLight.ttf);font-display:swap}
+@font-face{font-family:Manrope;font-weight:500;src:url(a/manrope-500Medium.ttf);font-display:swap}
+:root{color-scheme:dark;--lit:190 212 232}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#05070a;color:rgb(246 248 251);font:500 16px/1.5 Manrope,system-ui,sans-serif}
+#place{position:absolute;inset:0 0 auto;height:min(62vh,560px);background:center/cover no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);opacity:.9}
+main{position:relative;max-width:460px;min-height:100vh;margin:auto;padding:20px 22px 32px;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:32px;height:32px;border-radius:9px}
+h1{font-weight:200;font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:auto 0 18px;padding-top:32vh}
+ul{list-style:none;margin:0;padding:6px 16px;border-radius:26px;background:rgb(15 21 29/.72);border:1px solid rgb(var(--lit)/.22)}
+li{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;align-items:center;padding:12px 0}
+li+li{border-top:1px solid rgb(var(--lit)/.12)}
+li img{grid-row:span 2;width:44px;height:44px;border-radius:50%;object-fit:cover}
+li span{color:rgb(223 229 235);font-variant-numeric:tabular-nums}
+li i{grid-column:2/4;height:3px;border-radius:2px;background:rgb(var(--lit)/.2)}
+li i b{display:block;height:100%;border-radius:2px;background:rgb(var(--lit))}
+.play{display:block;margin-top:18px;padding:17px;border-radius:999px;text-align:center;text-decoration:none;color:#090d13;background:rgb(var(--lit))}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.get{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;color:rgb(223 229 235);font-size:15px}
+.get a{flex:none}
+.get img{display:block;width:150px;height:58px;object-fit:contain}
+[hidden]{display:none}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="sphere"></div>
-    <h1>Opening Focus Sounds…</h1>
-    <p id="status">If nothing happens in a moment, tap below to install the app.</p>
-    <a id="store" class="btn" href="https://play.google.com/store/apps/details?id=com.kobixstudio.focus.sounds">Get Focus Sounds</a>
-    <p class="muted" id="brand">Focus Sounds — focus, rest, sleep.</p>
-    <p class="err" id="err">Invalid mix link.</p>
-  </div>
-
+<div id="place"></div>
+<main>
+<div class="logo"><img src="a/simge.png" alt=""><span>Focus Sounds</span></div>
+<h1 id="title">A mix for you</h1>
+<ul id="list" hidden></ul>
+<a class="play" id="play" hidden>Play this mix</a>
+<div class="get"><span id="note">No app yet? Get it, then open this link again.</span><a id="store" href="https://play.google.com/store/apps/details?id=com.kobixstudio.focus.sounds"><img id="badge" src="a/rozet-en.png" alt="Get it on Google Play"></a></div>
+</main>
 <script>
-(function () {
-  var params = new URLSearchParams(window.location.search);
-  // Yeni kısa formatı (?s=...) ve eski/uzun formatı (?slots=...) ikisini de destekle.
-  var slots = params.get("s") || params.get("slots") || "";
-  var store = "https://play.google.com/store/apps/details?id=com.kobixstudio.focus.sounds";
+{
+  const SOUNDS = {"heavy-rain":["Heavy Rain","Yoğun Yağmur","172 200 228"],"forest-morning":["Forest","Orman","232 218 184"],"white-noise":["White Noise","Beyaz Gürültü","212 220 230"],"brown-noise":["Brown Noise","Kahverengi Gürültü","246 196 156"],"thunderstorm":["Thunderstorm","Fırtına","190 196 232"],"deep-focus":["Focus Tone","Odak Tınısı","186 208 228"],"light-rain":["Light Rain","Hafif Yağmur","194 220 212"],"pink-noise":["Pink Noise","Pembe Gürültü","244 204 214"],"ocean-waves":["Ocean","Okyanus","250 204 182"],"cafe-ambience":["Café","Kafe","252 208 162"],"fireplace":["Fireplace","Şömine","255 180 132"],"white-noise-fan":["Fan","Vantilatör","176 218 222"],"heartbeat":["Heartbeat","Kalp Atışı","255 186 172"],"womb-sound":["Womb","Anne Karnı","255 192 184"],"lullaby-pad":["Sleep Tone","Uyku Tınısı","176 198 246"],"music-box":["Music Box","Müzik Kutusu","222 204 236"],"rain-window":["Rain on the Window","Pencerede Yağmur","178 206 232"],"stream":["Stream","Dere","166 222 200"],"campfire":["Campfire","Kamp Ateşi","255 192 140"],"forest-dawn":["Forest Dawn","Orman Şafağı","246 210 196"],"crickets":["Night Crickets","Gece Böcekleri","168 220 206"],"wind":["Wind","Rüzgâr","206 218 228"],"green-noise":["Green Noise","Yeşil Gürültü","184 222 190"],"plane-cabin":["Plane Cabin","Uçak Kabini","188 206 236"],"train":["Train","Tren","222 206 226"]};
+  const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+  const tr = /^tr/i.test(navigator.language || ''), android = /Android/i.test(navigator.userAgent);
+  const T = tr
+    ? { title: 'Sana bir miks', play: 'Bu miksi çal', get: 'Uygulama yok mu? İndir, sonra bu bağlantıyı yeniden aç.', other: 'Bu miks Android telefonda açılır.', bad: 'Bu bağlantıda miks yok', badge: "Google Play'den alın" }
+    : { title: 'A mix for you', play: 'Play this mix', get: 'No app yet? Get it, then open this link again.', other: 'This mix opens on an Android phone.', bad: 'No mix in this link', badge: 'Get it on Google Play' };
+  const mix = (q.get('s') || q.get('slots') || '').split(',').map((x) => x.split(':'))
+    .filter(([id]) => Object.hasOwn(SOUNDS, id))
+    .map(([id, v]) => ({ id, v: Math.min(1, Math.max(0, Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0.8)) }));
 
-  if (!slots) {
-    document.getElementById("status").style.display = "none";
-    document.getElementById("err").style.display = "block";
-    return;
+  document.documentElement.lang = tr ? 'tr' : 'en';
+  $('title').textContent = mix.length ? T.title : T.bad;
+  $('note').textContent = !mix.length ? '' : android ? T.get : T.other;
+  $('badge').src = tr ? 'a/rozet-tr.png' : 'a/rozet-en.png';
+  $('badge').alt = T.badge;
+  $('store').href += '&referrer=' + encodeURIComponent('utm_source=mix&utm_medium=share&utm_campaign=mix');
+  $('place').style.backgroundImage = 'url(s/' + (mix[0]?.id ?? 'forest-morning') + '.jpg)';
+
+  if (mix.length) {
+    document.documentElement.style.setProperty('--lit', SOUNDS[mix[0].id][2]);
+    for (const { id, v } of mix) {
+      const li = document.createElement('li'), img = new Image(), name = document.createElement('strong'), level = document.createElement('span'), bar = document.createElement('i'), fill = document.createElement('b');
+      img.src = 's/' + id + '.jpg'; img.alt = '';
+      name.textContent = SOUNDS[id][tr ? 1 : 0]; name.style.fontWeight = 500;
+      level.textContent = tr ? '%' + Math.round(v * 100) : Math.round(v * 100) + '%';
+      fill.style.width = v * 100 + '%'; bar.append(fill); li.append(img, name, level, bar); $('list').append(li);
+    }
+    $('list').hidden = false;
+    if (android) {
+      const deep = 'focus-sounds://mix?slots=' + encodeURIComponent(mix.map((m) => m.id + ':' + m.v).join(','));
+      $('play').href = deep; $('play').textContent = T.play; $('play').hidden = false;
+      // After the pictures: a phone without the app keeps the whole page.
+      addEventListener('load', () => location.replace(deep));
+    }
   }
-
-  // Deep link — sadece slot kısmı encode edildi.
-  var deep = "focus-sounds://mix?slots=" + encodeURIComponent(slots);
-
-  // Android: scheme'i tetiklemek için iframe + location fallback. iOS / desktop'ta
-  // doğrudan store'a düşeriz (iOS app yok şu an, desktop hiç).
-  var ua = navigator.userAgent || "";
-  var isAndroid = /Android/i.test(ua);
-
-  if (isAndroid) {
-    // 1. attempt: window.location'a deep link ata
-    window.location.replace(deep);
-    // 2. fallback: 1.6s sonra hala buradaysak Play Store'a yönlendir
-    setTimeout(function () {
-      // Sadece sayfa hala görünürse fallback'i çalıştır — app açıldıysa görünmez olur
-      if (!document.hidden) {
-        window.location.replace(store);
-      }
-    }, 1600);
-  } else {
-    // iOS yok şimdilik → store'a yönlendir (iOS ileride eklenirse burası güncellenir).
-    setTimeout(function () { window.location.replace(store); }, 1200);
-  }
-})();
+}
 </script>
 </body>
 </html>
