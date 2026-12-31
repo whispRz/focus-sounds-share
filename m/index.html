@@ -22,11 +22,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:#05070a;color:rgb(246 248 251);font:500 16px/1.5 Manrope,system-ui,sans-serif}
-#place{position:absolute;inset:0 0 auto;height:min(62vh,560px);background:center/cover no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);opacity:.9}
-main{position:relative;max-width:460px;min-height:100vh;margin:auto;padding:20px 22px 32px;display:flex;flex-direction:column}
+#place{position:absolute;inset:0 0 auto;height:min(62vh,560px);height:min(62svh,560px);background:center/cover no-repeat;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);opacity:.9}
+main{position:relative;max-width:460px;min-height:100vh;min-height:100svh;margin:auto;padding:20px 22px 32px;display:flex;flex-direction:column}
 .logo{display:flex;align-items:center;gap:10px}
 .logo img{width:32px;height:32px;border-radius:9px}
-h1{font-weight:200;font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:auto 0 18px;padding-top:32vh}
+h1{font-weight:200;font-size:44px;line-height:1.08;letter-spacing:-.02em;margin:auto 0 18px;padding-top:22vh;padding-top:22svh}
 ul{list-style:none;margin:0;padding:6px 16px;border-radius:26px;background:rgb(15 21 29/.72);border:1px solid rgb(var(--lit)/.22)}
 li{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;align-items:center;padding:12px 0}
 li+li{border-top:1px solid rgb(var(--lit)/.12)}
@@ -84,6 +84,8 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
     if (android) {
       const deep = 'focus-sounds://mix?slots=' + encodeURIComponent(mix.map((m) => m.id + ':' + m.v).join(','));
       $('play').href = deep; $('play').textContent = T.play; $('play').hidden = false;
+      // Without the app the tap would do nothing: after a moment it leads to the store.
+      $('play').onclick = () => setTimeout(() => { if (!document.hidden) location.href = $('store').href; }, 1500);
       // After the pictures: a phone without the app keeps the whole page.
       addEventListener('load', () => location.replace(deep));
     }
